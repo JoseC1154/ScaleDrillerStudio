@@ -27,7 +27,6 @@ const CustomChordBuilder: React.FC<CustomChordBuilderProps> = ({ name, notes, on
   return (
     <div className="bg-black/30 rounded-lg p-3 sm:p-4 animate-key-appear border border-green-500/50">
       <div className="flex justify-between items-baseline mb-2">
-        {/* FIX: Changed incorrect translation key from 'chordBuilder' to 'chordBuilderTitle'. */}
         <h3 className="text-lg font-semibold text-green-400">{t('chordBuilderTitle')}</h3>
         {detectedName && (
             <p className="text-sm text-orange-400 font-medium truncate" title={detectedName}>

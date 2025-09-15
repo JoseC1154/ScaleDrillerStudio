@@ -93,7 +93,6 @@ interface DictionaryProps {
   language: Language;
 }
 
-// FIX: Changed to a named export to resolve the "Module has no default export" error.
 export const Dictionary: React.FC<DictionaryProps> = ({ userData, onUserDataUpdate, language }) => {
   const [isSelectorOpen, setIsSelectorOpen] = useState(false);
   const [activeChord, setActiveChord] = useState<{ root: Note, typeName: ChordTypeName } | null>(null);

@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { SCALE_TYPES, MUSIC_KEYS, LEVEL_MODES, CHORD_TYPES } from '../constants';
 import { DrillSettings, DrillMode, UserData, Note, Language } from '../types';
@@ -109,7 +110,8 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingChange, o
 
     const { title, description } = getDrillDescription(settings.drillMode);
 
-    const showPracticeOptions = ['Practice', 'Degree Training', 'Intervals', 'Chord Builder', 'Nashville Numbers', 'Galaxy Constructor', 'ScaleSweeper', 'Degree Dash', 'Degree Dash Pro'].includes(settings.drillMode);
+    // FIX: Renamed 'Galaxy Constructor' to 'Scale Sequencer'.
+    const showPracticeOptions = ['Practice', 'Degree Training', 'Intervals', 'Chord Builder', 'Nashville Numbers', 'Scale Sequencer', 'ScaleSweeper', 'Degree Dash', 'Degree Dash Pro'].includes(settings.drillMode);
     
     return (
         <div className="space-y-4">
@@ -140,7 +142,8 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingChange, o
                     </div>
                     )}
                     
-                    {['Practice', 'Degree Training', 'Galaxy Constructor', 'ScaleSweeper', 'Degree Dash', 'Degree Dash Pro'].includes(settings.drillMode) && (
+                    {/* FIX: Renamed 'Galaxy Constructor' to 'Scale Sequencer'. */}
+                    {['Practice', 'Degree Training', 'Scale Sequencer', 'ScaleSweeper', 'Degree Dash', 'Degree Dash Pro'].includes(settings.drillMode) && (
                     <div>
                         <label htmlFor="scale" className="block text-sm font-medium text-stone-300 mb-2">{t('scaleType')}</label>
                         <select id="scale" value={settings.scaleType} onChange={e => handleSettingChange('scaleType', e.target.value as DrillSettings['scaleType'])} className="w-full bg-stone-800 border border-stone-700 rounded-md px-3 py-2 text-white focus:ring-orange-500 focus:border-orange-500">

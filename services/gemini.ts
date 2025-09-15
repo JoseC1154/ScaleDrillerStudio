@@ -1,3 +1,5 @@
+
+
 import { GoogleGenAI, Type } from "@google/genai";
 import { UserChord, SuggestedChord, Note, ChordTypeName } from "../types";
 import { CHORD_TYPE_NAMES, ALL_NOTES } from "../constants";
@@ -45,7 +47,6 @@ export const suggestChordProgression = async (
 
     try {
         const response = await ai.models.generateContent({
-            // FIX: Updated deprecated 'gemini-1.5-flash' to the recommended 'gemini-2.5-flash' model.
             model: "gemini-2.5-flash",
             contents: prompt,
             config: {

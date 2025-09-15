@@ -104,7 +104,7 @@ const PianoKey = forwardRef<HTMLDivElement, PianoKeyProps>(({ note, isBlack, isH
     baseClassOverride,
 
     // Interactivity
-    isDisabled ? 'opacity-50 filter grayscale cursor-not-allowed' : 'cursor-pointer',
+    isDisabled ? 'cursor-not-allowed' : 'cursor-pointer',
     !isAnyActiveState && (isPlaceholder ? 'hover:bg-stone-700' : (isBlack ? 'hover:bg-gray-700' : 'hover:bg-gray-200')),
 
     // Animation

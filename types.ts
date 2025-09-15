@@ -1,10 +1,11 @@
-
+// FIX: Imported types from React to resolve namespace errors.
+import type { Dispatch, SetStateAction } from 'react';
 
 export type Note = 'C' | 'Db' | 'D' | 'Eb' | 'E' | 'F' | 'F#' | 'G' | 'Ab' | 'A' | 'Bb' | 'B';
 export type MusicKey = 'C' | 'G' | 'D' | 'A' | 'E' | 'B' | 'F#' | 'Db' | 'Ab' | 'Eb' | 'Bb' | 'F';
 export type Key = MusicKey | 'Random';
 export type ScaleType = 'Major' | 'Minor';
-export type DrillMode = 'Key Conjurer' | 'Note Professor' | 'Practice' | 'Time Attack' | 'BPM Challenge' | 'Nashville Numbers' | 'Degree Training' | 'Key Notes' | 'Intervals' | 'Scale Detective' | 'Chord Builder' | 'Randomizer Roulette' | 'BPM Roulette' | 'Simon Memory Game' | 'Galaxy Constructor' | 'ScaleSweeper' | 'Degree Dash' | 'Degree Dash Pro';
+export type DrillMode = 'Key Conjurer' | 'Note Professor' | 'Practice' | 'Time Attack' | 'BPM Challenge' | 'Nashville Numbers' | 'Degree Training' | 'Key Notes' | 'Intervals' | 'Scale Detective' | 'Chord Builder' | 'Randomizer Roulette' | 'BPM Roulette' | 'Simon Memory Game' | 'Scale Sequencer' | 'ScaleSweeper' | 'Degree Dash' | 'Degree Dash Pro' | 'Stargate Circle of Fifths';
 export type InputMethod = 'Touch' | 'MIDI' | 'Mic';
 export type Instrument = 'Piano' | 'Guitar' | 'Bass';
 export type Handedness = 'Right' | 'Left';
@@ -165,6 +166,7 @@ export interface UserData {
   userChords: UserChord[];
   recentChords: string[]; // e.g., "C-Maj7"
   language: Language;
+  stargateCurrentLevel: number;
 }
 
 export interface PerformanceUpdate {
@@ -185,4 +187,33 @@ export interface DrillCompletionResult {
     success: boolean;
     drillMode: DrillMode;
     bpmLevel?: number;
+}
+
+export type InstrumentLabelMode = 'notes' | 'degrees';
+
+export interface CompletionData {
+    success: boolean;
+    score: number;
+    totalQuestions: number;
+    finalMessage: string;
+    accuracy?: number;
+    maxStreak?: number;
+    avgResponseTime?: number;
+    completionMetric?: { value: number | string, label: string };
+}
+
+export interface DrillComponentProps {
+  settings: DrillSettings;
+  userData: UserData;
+  onQuit: () => void;
+  onUpdatePerformance: (update: PerformanceUpdate) => void;
+  onDrillComplete: (result: DrillCompletionResult) => void;
+  onUserDataUpdate: (newUserData: UserData) => void;
+  quizPhase: QuizPhase;
+  // FIX: Replaced React.Dispatch and React.SetStateAction with imported types.
+  setQuizPhase: Dispatch<SetStateAction<QuizPhase>>;
+  handleFinish: (success: boolean, customMessage?: string, scoreOverride?: number | string) => void;
+  questions: Question[];
+  currentQuestion: Question;
+  goToNextQuestion: () => void;
 }

@@ -111,18 +111,19 @@ const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose, onStartTutorial,
             </div>
           </Section>
 
+          {/* FIX: Re-ordered drills to match levels in constants.ts and corrected translation keys. */}
           <Section title={t('guideSection3Title')}>
             <h4 className="text-lg font-semibold text-stone-200">{t('guideLvl1')}</h4>
-            <ModeDesc title={t('Key Conjurer')} language={language} gatekeeper>{t('descKeyConjurer')}</ModeDesc>
             <ModeDesc title={t('Note Professor')} language={language}>{t('descNoteProfessor')}</ModeDesc>
+            <ModeDesc title={t('Key Conjurer')} language={language} gatekeeper>{t('descKeyConjurer')}</ModeDesc>
             
             <h4 className="text-lg font-semibold text-stone-200 mt-6">{t('guideLvl2')}</h4>
-            <ModeDesc title={t('Galaxy Constructor')} language={language}>{t('descGalaxyConstructor')}</ModeDesc>
+            <ModeDesc title={t('Scale Sequencer')} language={language}>{t('descScaleSequencer')}</ModeDesc>
             <ModeDesc title={t('Degree Dash')} language={language}>{t('descDegreeDash')}</ModeDesc>
             <ModeDesc title={t('Scale Detective')} language={language} gatekeeper>{t('descScaleDetective')}</ModeDesc>
 
             <h4 className="text-lg font-semibold text-stone-200 mt-6">{t('guideLvl3')}</h4>
-            <ModeDesc title={t('Simon Memory Game')} language={language}>{t('descSimonMemory')}</ModeDesc>
+            <ModeDesc title={t('Simon Memory Game')} language={language}>{t('descSimonMemoryGame')}</ModeDesc>
             <ModeDesc title={t('Key Notes')} language={language}>{t('descKeyNotes')}</ModeDesc>
             <ModeDesc title={t('Time Attack')} language={language}>{t('descTimeAttack')}</ModeDesc>
             <ModeDesc title={t('BPM Challenge')} language={language}>{t('descBPMChallenge')}</ModeDesc>
@@ -139,6 +140,7 @@ const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose, onStartTutorial,
             
             <h4 className="text-lg font-semibold text-stone-200 mt-6">{t('guideLvl5')}</h4>
             <ModeDesc title={t('BPM Roulette')} language={language}>{t('descBPMRoulette')}</ModeDesc>
+            <ModeDesc title={t('Stargate Circle of Fifths')} language={language}>{t('descStargateCircleofFifths')}</ModeDesc>
           </Section>
         </div>
         

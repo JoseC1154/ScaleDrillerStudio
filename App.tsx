@@ -12,7 +12,6 @@ import BottomNavBar from './components/BottomNavBar';
 import Tuner from './components/Tuner';
 import InteractiveGuide from './components/InteractiveGuide';
 import ChordWorkspace from './components/ChordWorkspace';
-// FIX: Changed to a named import to resolve the "Module has no default export" error.
 import { Dictionary } from './components/Dictionary';
 import { useDevice } from './hooks/useDevice';
 import { getAudioContext, playUIClick, playDrillSuccess, playLevelUpSound } from './services/sound';
@@ -38,9 +37,9 @@ const getDrillRules = (mode: DrillMode): Partial<DrillSettingsType> => {
     case 'Note Professor':
       // A relaxed, educational mode. No time pressure.
       return { questionCount: 12, totalBeats: 999, bpm: 40, beatAward: 0, beatPenalty: 0 };
-    case 'Galaxy Constructor':
-      // An introductory, educational mode. No pressure.
-      return { questionCount: 5, totalBeats: 999, bpm: 0, beatAward: 0, beatPenalty: 0 };
+    case 'Scale Sequencer':
+      // The new "Scale Sequencer" puzzle. More beats to start, with a challenge.
+      return { ...baseRules, questionCount: 200, totalBeats: 80, bpm: 80, beatAward: 3, beatPenalty: 5 }; // Award is per-note, bonus on completion.
     case 'Simon Memory Game':
       // This mode manages its own progression. The settings are for the very first round.
       return { ...baseRules, questionCount: 1, totalBeats: 15, bpm: 70, beatAward: 5, beatPenalty: 10 };
@@ -59,6 +58,10 @@ const getDrillRules = (mode: DrillMode): Partial<DrillSettingsType> => {
     case 'ScaleSweeper':
       // Manages its own rounds/keys. High starting beats for the discovery phase.
       return { ...baseRules, questionCount: 1, totalBeats: 100, bpm: 90, beatAward: 5, beatPenalty: 10 };
+    case 'Stargate Circle of Fifths':
+      // The drill now manages its own levels, BPM, and beats internally.
+      // This setup is for Level 1 (untimed).
+      return { ...baseRules, questionCount: 1, totalBeats: 999, bpm: 0, beatAward: 0, beatPenalty: 0 };
     case 'Randomizer Roulette':
       // The L4 gatekeeper needs a fixed length to be completable.
       return { ...baseRules, questionCount: 40, totalBeats: 40, bpm: 80 };
@@ -278,6 +281,12 @@ const App: React.FC = () => {
                 };
                 alert(t('levelUp', { level: nextLevel }));
             }
+
+            // Stargate specific logic for resetting after a full win
+            if (result.drillMode === 'Stargate Circle of Fifths') {
+                // If they completed level 20, reset their progress for the next run.
+                newData = { ...newData, stargateCurrentLevel: 1 };
+            }
         }
 
         saveUserData(newData);
@@ -330,7 +339,7 @@ const App: React.FC = () => {
 
     switch (appState) {
       case 'drill':
-        return <Drill settings={activeDrillSettings!} onQuit={handleQuit} userData={userData} onUpdatePerformance={handlePerformanceUpdate} onDrillComplete={handleDrillComplete} onToggleSkipPreDrillInfo={handleToggleSkipPreDrillInfo} />;
+        return <Drill settings={activeDrillSettings!} onQuit={handleQuit} userData={userData} onUpdatePerformance={handlePerformanceUpdate} onDrillComplete={handleDrillComplete} onToggleSkipPreDrillInfo={handleToggleSkipPreDrillInfo} onUserDataUpdate={handleUserDataUpdate} />;
       case 'input_tester':
         return <InputTester settings={settings} onQuit={handleQuit} onSettingChange={handleSettingChange} language={language} />;
       case 'settings':
@@ -347,7 +356,7 @@ const App: React.FC = () => {
         {/* MAIN CONTENT */}
         <main className="flex-1 w-full overflow-y-auto px-2 sm:px-4 py-2 flex flex-col items-center">
           {showHeader && (
-              <header className="text-center mb-4 sm:mb-8 flex-shrink-0 pt-8">
+              <header className="text-center mb-4 sm:mb-8 flex-shrink-0 pt-8 app-header">
               <h1 className="text-4xl sm:text-5xl font-bold text-orange-400 tracking-tighter drop-shadow-lg">
                   {t('scaleDriller')}
               </h1>

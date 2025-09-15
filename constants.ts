@@ -1,6 +1,3 @@
-
-
-
 import { Note, Key, MusicKey, ScaleType, DrillSettings, DrillMode, TuningNote, TuningPreset, ChordTypeName, ChordDefinition } from './types';
 
 export const ALL_NOTES: Note[] = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
@@ -8,6 +5,7 @@ export const ALL_NOTES: Note[] = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab
 export const MUSIC_KEYS: MusicKey[] = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'Db', 'Ab', 'Eb', 'Bb', 'F'];
 export const KEYS: Key[] = [...MUSIC_KEYS, 'Random'];
 
+export const CIRCLE_OF_FIFTHS_NOTES: Note[] = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'Db', 'Ab', 'Eb', 'Bb', 'F'];
 
 export const SCALE_TYPES: ScaleType[] = ['Major', 'Minor'];
 
@@ -163,7 +161,7 @@ export const LEVEL_MODES: { [level: number]: { mode: DrillMode }[] } = {
     { mode: 'Key Conjurer' },
   ],
   2: [
-    { mode: 'Galaxy Constructor' },
+    { mode: 'Scale Sequencer' },
     { mode: 'Degree Dash' },
     { mode: 'Scale Detective' },
   ],
@@ -184,7 +182,8 @@ export const LEVEL_MODES: { [level: number]: { mode: DrillMode }[] } = {
     { mode: 'Randomizer Roulette' }
   ],
   5: [
-      { mode: 'BPM Roulette' }
+      { mode: 'BPM Roulette' },
+      { mode: 'Stargate Circle of Fifths' },
   ]
 };
 

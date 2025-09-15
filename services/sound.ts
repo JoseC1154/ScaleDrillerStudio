@@ -134,6 +134,124 @@ export const playCorrectSound = async () => {
     }
 };
 
+export const playCosmicLockSound = async () => {
+    const context = await getAudioContext();
+    if (!context) return;
+    try {
+        const now = context.currentTime;
+        const osc = context.createOscillator();
+        const gainNode = context.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.1);
+        
+        gainNode.gain.setValueAtTime(0, now);
+        gainNode.gain.linearRampToValueAtTime(0.15, now + 0.02);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+
+        osc.connect(gainNode);
+        gainNode.connect(context.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
+    } catch(e) { console.error(e); }
+};
+
+export const playStargateActivateSound = async () => {
+    const context = await getAudioContext();
+    if (!context) return;
+    try {
+        const now = context.currentTime;
+        // Rumble
+        const rumbleOsc = context.createOscillator();
+        const rumbleGain = context.createGain();
+        rumbleOsc.type = 'sawtooth';
+        rumbleOsc.frequency.setValueAtTime(50, now);
+        rumbleOsc.frequency.exponentialRampToValueAtTime(150, now + 1.5);
+        rumbleGain.gain.setValueAtTime(0, now);
+        rumbleGain.gain.linearRampToValueAtTime(0.2, now + 0.1);
+        rumbleGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+        rumbleOsc.connect(rumbleGain).connect(context.destination);
+        rumbleOsc.start(now);
+        rumbleOsc.stop(now + 1.5);
+
+        // Explosion noise
+        const noise = context.createBufferSource();
+        const bufferSize = context.sampleRate * 1;
+        const buffer = context.createBuffer(1, bufferSize, context.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+        }
+        noise.buffer = buffer;
+        const noiseGain = context.createGain();
+        noiseGain.gain.setValueAtTime(0, now);
+        noiseGain.gain.linearRampToValueAtTime(0.3, now + 0.05);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 1);
+        noise.connect(noiseGain).connect(context.destination);
+        noise.start(now);
+        noise.stop(now + 1);
+
+    } catch(e) { console.error(e); }
+};
+
+export const playGateRotationSound = async () => {
+    const context = await getAudioContext();
+    if (!context) return;
+    try {
+        const now = context.currentTime;
+        const noise = context.createBufferSource();
+        const bufferSize = context.sampleRate * 0.2;
+        const buffer = context.createBuffer(1, bufferSize, context.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+        }
+        noise.buffer = buffer;
+
+        const filter = context.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(800, now);
+        filter.Q.value = 15;
+
+        const gainNode = context.createGain();
+        gainNode.gain.setValueAtTime(0, now);
+        gainNode.gain.linearRampToValueAtTime(0.02, now + 0.01);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+        
+        noise.connect(filter).connect(gainNode).connect(context.destination);
+        noise.start(now);
+        noise.stop(now + 0.2);
+
+    } catch(e) { console.error(e); }
+};
+
+
+export const playChimeSound = async () => {
+    const context = await getAudioContext();
+    if (!context) return;
+
+    try {
+        const osc = context.createOscillator();
+        const gainNode = context.createGain();
+
+        osc.frequency.value = 1200; // High, clear pitch
+        osc.type = 'sine';
+
+        gainNode.gain.setValueAtTime(0, context.currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.1, context.currentTime + 0.01);
+        gainNode.gain.exponentialRampToValueAtTime(0.00001, context.currentTime + 0.5); // Longer decay for a "chime"
+
+        osc.connect(gainNode);
+        gainNode.connect(context.destination);
+
+        osc.start(context.currentTime);
+        osc.stop(context.currentTime + 0.5);
+    } catch (e) {
+        console.error("Failed to play chime sound:", e);
+    }
+};
+
 export const playIncorrectSound = async () => {
     const context = await getAudioContext();
     if (!context) return;
@@ -181,6 +299,26 @@ export const playBeatSound = async () => {
         osc.stop(context.currentTime + 0.1);
     } catch (e) {
         console.error("Failed to play beat sound:", e);
+    }
+};
+
+export const playMetronomeSound = async () => {
+    const context = await getAudioContext();
+    if (!context) return;
+    try {
+        const osc = context.createOscillator();
+        const gainNode = context.createGain();
+        osc.type = 'triangle'; // A sharp, clean sound
+        osc.frequency.setValueAtTime(1200, context.currentTime); // High pitch for a clear tick
+        gainNode.gain.setValueAtTime(0, context.currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.1, context.currentTime + 0.01); // Quick attack
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.05); // Very sharp decay
+        osc.connect(gainNode);
+        gainNode.connect(context.destination);
+        osc.start(context.currentTime);
+        osc.stop(context.currentTime + 0.05);
+    } catch (e) {
+        console.error("Failed to play metronome sound:", e);
     }
 };
 

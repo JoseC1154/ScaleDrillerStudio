@@ -10,6 +10,12 @@ export const getNoteFromIndex = (index: number): Note => {
     return ALL_NOTES[((index % noteCount) + noteCount) % noteCount];
 };
 
+export const getNoteFromUniqueId = (id: string): Note | null => {
+    const name = id.replace(/-?\d.*$/, '');
+    const foundNote = ALL_NOTES.find(n => n === name);
+    return foundNote || null;
+};
+
 export const getTransposedChordName = (originalName: string, semitones: number): string => {
     if (semitones === 0) {
         return originalName;
@@ -65,7 +71,7 @@ export const getDegreeFromNote = (note: Note, scale: Scale): number | null => {
     return null;
 };
 
-const shuffleArray = <T,>(array: T[]): T[] => {
+export const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -131,7 +137,7 @@ export const generateDrillQuestions = (
       ? settings.practiceKeys
       : MUSIC_KEYS) as MusicKey[];
 
-  const isPracticeMode = ['Practice', 'Nashville Numbers', 'Degree Training', 'Intervals', 'Chord Builder', 'Galaxy Constructor'].includes(drillMode);
+  const isPracticeMode = ['Practice', 'Nashville Numbers', 'Degree Training', 'Intervals', 'Chord Builder', 'Scale Sequencer'].includes(drillMode);
 
   const getRandomKey = (): MusicKey => {
       if (isPracticeMode && performance) {
@@ -246,11 +252,12 @@ export const generateDrillQuestions = (
           };
           break;
         }
-        case 'Galaxy Constructor': {
+        case 'Scale Sequencer': {
             const scale = getScale(questionKey, scaleType);
             question = {
                 id: i,
-                prompt: t('galaxyConstructorPrompt', { key: questionKey, scaleType }),
+                // FIX: Updated renamed translation key.
+                prompt: t('scaleSequencerPrompt', { key: questionKey, scaleType }),
                 correctAnswers: scale.notes,
                 key: questionKey,
                 scaleType,
@@ -475,7 +482,7 @@ export const getUniqueAnswersForQuestion = (question: Question): string[] => {
     
     const rootMidi = noteIdToMidi(question.rootUniqueId);
     const rootNoteName = getNoteNameFromUniqueId(question.rootUniqueId);
-    const rootNoteIndex = ALL_NOTES.indexOf(rootNoteName);
+    const rootNoteIndex = ALL_NOTES.indexOf(rootNoteName as Note);
 
     return question.correctAnswers.map(answerNoteName => {
         const answerNoteIndex = ALL_NOTES.indexOf(answerNoteName as Note);

@@ -11,8 +11,8 @@
 
 ## Level 2: Scale Fundamentals
 
-### Galaxy Builder
-*   **Objective:** Learn the secret recipe for building scales! Build scale 'constellations' by choosing the correct intervals (Whole/Half steps).
+### Scale Sequencer
+*   **Objective:** A musical puzzle! The notes of a given scale are highlighted on the instrument, but you must find and play them in the correct ascending order (1-7) to solve the sequence.
 
 ### Degree Dash
 *   **Objective:** True scale mastery! Note names are hidden. Complete 5 rounds of filling in the scale degrees, with fewer hints each time. The final round is a 50-beat timed challenge!
@@ -67,6 +67,9 @@
 
 ### BPM Roulette
 *   **Objective:** The ultimate challenge. Combines the random question style of 'Randomizer Roulette' with the intense, ever-increasing timer mechanics of 'BPM Challenge'.
+
+### Stargate Circle of Fifths
+*   **Objective:** An endgame gauntlet with a 20-level progression. This drill tests your mastery of the Circle of Fifths under increasing pressure with mechanics like disappearing notes, random targets, and direction changes. Complete Level 20 to achieve "Ascendant" rank.
 
 ---
 

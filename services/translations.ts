@@ -70,7 +70,7 @@ const translations = {
     unlockPreviousLevel: "Complete previous levels to unlock.",
     // Drill Names
     "Key Conjurer": "Note Discovery",
-    "Galaxy Constructor": "Galaxy Builder",
+    "Scale Sequencer": "Scale Sequencer",
     "Degree Dash": "Degree Dash",
     "Note Professor": "Note Professor",
     "Simon Memory Game": "Simon Game",
@@ -87,10 +87,11 @@ const translations = {
     "Degree Dash Pro": "Degree Dash Pro",
     "Randomizer Roulette": "Roulette",
     "BPM Roulette": "BPM Roulette",
+    "Stargate Circle of Fifths": "Stargate Circle of Fifths",
     // Drill Descriptions (Settings Screen)
     descKeyConjurer: "A 10-level survival challenge! Master all 12 notes to level up, increasing the pace by 10 BPM each time. Level 1 starts with 'C' and 'F' as guides. In later levels, all hints disappear! Wrong answers subtract beats and remove earned hints. Beat level 10 to win.",
     descNoteProfessor: "A guided lesson. Learn to identify each note, then build its major and minor chord. A perfect, no-pressure introduction to the building blocks of music.",
-    descGalaxyConstructor: "Learn the fundamental 'recipe' of musical scales by building them step-by-step. Choose the correct interval to travel from one star to the next.",
+    descScaleSequencer: "A musical puzzle! The notes of a scale are jumbled. Find and play them in the correct order from 1 to 7 to solve the sequence. A great test of your scale knowledge under pressure.",
     descSimonMemoryGame: "A 'Simon Says' for music. Memorize an ever-growing sequence of notes from a random Major scale.",
     descDegreeDash: "True scale mastery! Note names are hidden. Complete 5 rounds of filling in the scale degrees, with fewer hints each time. The final round is a 50-beat timed challenge!",
     descDegreeDashPro: "The ultimate test of scale knowledge. Same as Degree Dash, but with no hints provided from the start. Good luck!",
@@ -107,7 +108,7 @@ const translations = {
     descIntervals: "Train your ear and fretboard knowledge by identifying various musical intervals.",
     descChordBuilder: "Construct major and minor triads based on a given root note.",
     descBPMRoulette: "A high-speed survival mode that throws random drill types at you. Stay sharp!",
-    descSimonMemory: "A 'Simon Says' for music. Memorize an ever-growing sequence of notes from a random Major scale.",
+    descStargateCircleofFifths: "An endgame challenge. Place the notes of the Circle of Fifths onto a rotating stargate. Timing and accuracy are crucial to lock the chevrons and activate the gate.",
 
     // Quiz Screen
     round: "Round",
@@ -136,7 +137,7 @@ const translations = {
     correct: "correct",
     notesLearned: "notes learned",
     notesFound: "notes found",
-    galaxiesBuilt: "galaxies built",
+    sequencesCompleted: "sequences completed",
     roundsPassed: "rounds passed",
     scalesSwept: "scales swept",
     roundsCleared: "rounds cleared",
@@ -357,6 +358,24 @@ const translations = {
     micConnecting: "Connecting to microphone...",
     resumeMic: "Resume Mic",
     backToSettings: "Back to Settings",
+    
+    // Hints
+    hintShowScaleNotes: "Show scale notes (costs {{cost}} beats)",
+    hintRevealNote: "Reveal a note (costs {{cost}} beats)",
+    hintReplaySequence: "Replay sequence (costs {{cost}} {{point}})",
+    hintRevealDegree: "Reveal a degree (costs {{cost}} {{life}})",
+    hintGeneric: "Hint",
+    life: "life",
+    point: "point",
+    
+    keyConjurerFailureMessage: "Mastering the notes is key to advancing. Study the keyboard layout below to improve your score and unlock the next level!",
+
+    // Scale Sequencer (formerly Galaxy Constructor)
+    sequenced: "Sequenced",
+    sequenceTheScale: "Sequence the {{key}} {{scaleType}} scale",
+
+    // Stargate
+    matchThisShape: "Match this shape:",
 
     // FIX: Added missing translation keys to resolve TypeScript errors.
     degree1: "1st",
@@ -398,7 +417,7 @@ const translations = {
     scaleSweeperPrompt: "Sweep the mines! Find all the notes of the {{key}} {{scaleType}} scale.",
     simonGamePrompt: "Memorize and repeat the sequence in {{key}} {{scaleType}}.",
     keyNotesPrompt: "Find all the notes in the {{key}} {{scaleType}} scale.",
-    galaxyConstructorPrompt: "Build the {{key}} {{scaleType}} scale.",
+    scaleSequencerPrompt: "Build the {{key}} {{scaleType}} scale.",
     chordBuilderPrompt: "Build the {{rootNote}} {{chordType}} chord.",
     scaleDetectivePrompt: "Find the missing note!",
     intervalsPrompt: "What note is a {{intervalName}} above {{rootNote}}?",
@@ -477,7 +496,7 @@ const translations = {
     unlockPreviousLevel: "Completa los niveles anteriores para desbloquear.",
     // Drill Names
     "Key Conjurer": "Descubrimiento",
-    "Galaxy Constructor": "Constructor Galáctico",
+    "Scale Sequencer": "Secuenciador de Escalas",
     "Degree Dash": "Carrera de Grados",
     "Note Professor": "Profesor de Notas",
     "Simon Memory Game": "Juego de Simon",
@@ -494,10 +513,11 @@ const translations = {
     "Degree Dash Pro": "Carrera de Grados Pro",
     "Randomizer Roulette": "Ruleta Aleatoria",
     "BPM Roulette": "Ruleta BPM",
+    "Stargate Circle of Fifths": "Stargate Círculo de Quintas",
     // Drill Descriptions (Settings Screen)
     descKeyConjurer: "¡Un desafío de supervivencia de 10 niveles! Domina las 12 notas para subir de nivel, aumentando el ritmo en 10 BPM cada vez. El nivel 1 comienza con 'C' y 'F' como guías. ¡En niveles posteriores, todas las pistas desaparecen! Las respuestas incorrectas restan tiempos y eliminan pistas ganadas. Supera el nivel 10 para ganar.",
     descNoteProfessor: "Una lección guiada. Aprende a identificar cada nota y luego construye su acorde mayor y menor. Una introducción perfecta y sin presiones a los componentes básicos de la música.",
-    descGalaxyConstructor: "Aprende la 'receta' fundamental de las escalas musicales construyéndolas paso a paso. Elige el intervalo correcto para viajar de una estrella a la siguiente.",
+    descScaleSequencer: "¡Un rompecabezas musical! Las notas de una escala están desordenadas. Encuéntralas y tócalas en el orden correcto del 1 al 7 para resolver la secuencia. Una gran prueba de tu conocimiento de escalas bajo presión.",
     descSimonMemoryGame: "Un 'Simón Dice' musical. Memoriza una secuencia de notas cada vez más larga de una escala Mayor aleatoria.",
     descDegreeDash: "¡Verdadera maestría de escalas! Los nombres de las notas están ocultos. Completa 5 rondas rellenando los grados de la escala, con menos pistas cada vez. ¡La ronda final es un desafío cronometrado de 50 tiempos!",
     descDegreeDashPro: "La prueba definitiva de conocimiento de escalas. Igual que Carrera de Grados, pero sin pistas desde el principio. ¡Buena suerte!",
@@ -514,7 +534,7 @@ const translations = {
     descIntervals: "Entrena tu oído y tu conocimiento del diapasón identificando varios intervalos musicales.",
     descChordBuilder: "Construye tríadas mayores y menores basadas en una nota tónica dada.",
     descBPMRoulette: "Un modo de supervivencia de alta velocidad que te lanza tipos de práctica al azar. ¡Mantente alerta!",
-    descSimonMemory: "Un 'Simón Dice' musical. Memoriza una secuencia de notas cada vez más larga de una escala Mayor aleatoria.",
+    descStargateCircleofFifths: "Un desafío final. Coloca las notas del Círculo de Quintas en un stargate giratorio. El tiempo y la precisión son cruciales para bloquear los chevrones y activar el portal.",
 
     // Quiz Screen
     round: "Ronda",
@@ -543,7 +563,7 @@ const translations = {
     correct: "correctas",
     notesLearned: "notas aprendidas",
     notesFound: "notas encontradas",
-    galaxiesBuilt: "galaxias construidas",
+    sequencesCompleted: "secuencias completadas",
     roundsPassed: "rondas pasadas",
     scalesSwept: "escalas barridas",
     roundsCleared: "rondas superadas",
@@ -764,6 +784,24 @@ const translations = {
     micConnecting: "Conectando al micrófono...",
     resumeMic: "Reanudar Micrófono",
     backToSettings: "Volver a Ajustes",
+    
+    // Hints
+    hintShowScaleNotes: "Mostrar notas de la escala (cuesta {{cost}} tiempos)",
+    hintRevealNote: "Revelar una nota (cuesta {{cost}} tiempos)",
+    hintReplaySequence: "Repetir secuencia (cuesta {{cost}} {{point}})",
+    hintRevealDegree: "Revelar un grado (cuesta {{cost}} {{life}})",
+    hintGeneric: "Pista",
+    life: "vida",
+    point: "punto",
+    
+    keyConjurerFailureMessage: "¡Dominar las notas es clave para avanzar! Estudia la disposición del teclado a continuación para mejorar tu puntuación y desbloquear el siguiente nivel.",
+
+    // Scale Sequencer (formerly Galaxy Constructor)
+    sequenced: "Secuenciado",
+    sequenceTheScale: "Secuencia la escala de {{key}} {{scaleType}}",
+    
+    // Stargate
+    matchThisShape: "Coincide con esta forma:",
 
     // FIX: Added missing translation keys to resolve TypeScript errors.
     degree1: "1er",
@@ -805,7 +843,7 @@ const translations = {
     scaleSweeperPrompt: "¡Barre las minas! Encuentra todas las notas de la escala de {{key}} {{scaleType}}.",
     simonGamePrompt: "Memoriza y repite la secuencia en {{key}} {{scaleType}}.",
     keyNotesPrompt: "Encuentra todas las notas de la escala de {{key}} {{scaleType}}.",
-    galaxyConstructorPrompt: "Construye la escala de {{key}} {{scaleType}}.",
+    scaleSequencerPrompt: "Construye la escala de {{key}} {{scaleType}}.",
     chordBuilderPrompt: "Construye el acorde de {{rootNote}} {{chordType}}.",
     scaleDetectivePrompt: "¡Encuentra la nota que falta!",
     intervalsPrompt: "¿Qué nota está un(a) {{intervalName}} por encima de {{rootNote}}?",

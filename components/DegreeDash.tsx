@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Scale, Instrument, Handedness, DegreeDashPhase, PerformanceUpdate, Note, DrillMode } from '../types';
 import { getDegreeFromNote, getFretboardNotes } from '../services/music';
@@ -25,9 +24,10 @@ interface DegreeDashProps {
   onUpdatePerformance: (update: PerformanceUpdate) => void;
   onPlacement: (isCorrect: boolean) => void;
   onRoundComplete: () => void;
+  hintTrigger: number;
 }
 
-const DegreeDash: React.FC<DegreeDashProps> = ({ scale, instrumentSettings, phase, round, disableHints, onUpdatePerformance, onPlacement, onRoundComplete }) => {
+const DegreeDash: React.FC<DegreeDashProps> = ({ scale, instrumentSettings, phase, round, disableHints, onUpdatePerformance, onPlacement, onRoundComplete, hintTrigger }) => {
     const [scaleNotesOnInstrument, setScaleNotesOnInstrument] = useState<string[]>([]);
     const [placedNotes, setPlacedNotes] = useState<Record<string, number>>({});
     const [activeNote, setActiveNote] = useState<string | null>(null);
@@ -92,6 +92,24 @@ const DegreeDash: React.FC<DegreeDashProps> = ({ scale, instrumentSettings, phas
         
         setPlacedNotes(hintsToPlace);
     }, [scale, round, scaleNotesOnInstrument, disableHints]);
+    
+    const handleRevealHint = useCallback(() => {
+        const unplacedNotes = scaleNotesOnInstrument.filter(id => !placedNotes[id]);
+        if (unplacedNotes.length > 0) {
+            const noteToReveal = unplacedNotes[Math.floor(Math.random() * unplacedNotes.length)];
+            const noteName = noteToReveal.replace(/-?\d.*$/, '') as Note;
+            const degree = getDegreeFromNote(noteName, scale);
+            if (degree) {
+                setPlacedNotes(prev => ({...prev, [noteToReveal]: degree}));
+            }
+        }
+    }, [scaleNotesOnInstrument, placedNotes, scale]);
+
+    useEffect(() => {
+        if (hintTrigger > 0) {
+            handleRevealHint();
+        }
+    }, [hintTrigger, handleRevealHint]);
 
     const handleNoteClick = useCallback((noteId: string) => {
         if (scaleNotesOnInstrument.includes(noteId) && !placedNotes[noteId]) {

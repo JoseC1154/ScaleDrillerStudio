@@ -25,6 +25,7 @@ export const getInitialUserData = (): UserData => ({
   ],
   recentChords: [],
   language: 'en',
+  stargateCurrentLevel: 1,
 });
 
 export const loadUserData = (): UserData => {
@@ -73,6 +74,7 @@ export const loadUserData = (): UserData => {
         userChords: parsedData.userChords || [],
         recentChords: parsedData.recentChords || [],
         language: parsedData.language || 'en',
+        stargateCurrentLevel: parsedData.stargateCurrentLevel || 1,
       };
 
       // If a returning user has no chords, give them the seed data.
