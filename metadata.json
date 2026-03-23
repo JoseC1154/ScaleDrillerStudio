@@ -1,8 +1,0 @@
-{
-  "requestFramePermissions": [
-    "microphone"
-  ],
-  "name": "Scale Driller",
-  "description": "",
-  "prompt": ""
-}
